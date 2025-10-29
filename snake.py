@@ -161,6 +161,8 @@ while True:
     if head.xcor()>290 or head.xcor()<-290 or head.ycor()>290 or head.ycor()<-290:
         time.sleep(1)
         head.goto(0,0)
+        game_over_text.write("💀 GAME OVER 💀", align="center", font=("Courier", 36, "bold"))
+
         head.direction = "stop"
 
         #hide the segments
@@ -232,11 +234,18 @@ while True:
     move()
 
     #check for head collision with the body segments
+    # for segment in segments:
+    #     if segment.distance(head) < 20:
+    #         time.sleep(1)
+    #         head.goto(0,0)
+    #         head.direction = "stop"
+
     for segment in segments:
         if segment.distance(head) < 20:
-            time.sleep(1)
-            head.goto(0,0)
-            head.direction = "stop"
+            game_over_text.goto(0, 0)
+            game_over_text.write("💀 GAME OVER 💀", align="center", font=("Courier", 36, "bold"))
+            reset_game()
+
 
         #hide the segments
             for segment in segments:
@@ -254,12 +263,6 @@ while True:
             #update score display
             pen.clear()
             pen.write("Score: {} High Score: {}".format(score, high_score), align="center", font=("Courier", 24, "normal"))
-
-    for segment in segments:
-        if segment.distance(head) < 20:
-            game_over_text.goto(0, 0)
-            game_over_text.write("💀 GAME OVER 💀", align="center", font=("Courier", 36, "bold"))
-            reset_game()
     
     time.sleep(delay)
 
